@@ -32,6 +32,7 @@ body {
   color: var(--text-main);
   line-height: 1.6;
   overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
 /* Fixed Background Scroll Animation */
@@ -1346,8 +1347,9 @@ body {
   margin-bottom: 0;
 }
 
-@media (max-width: 520px) {
-  .modal-sections {
+@media (max-width: 640px) {
+  .modal-sections,
+  .modal-sections-3 {
     grid-template-columns: 1fr;
   }
 }
@@ -1407,6 +1409,10 @@ body {
 }
 
 @media (max-width: 720px) {
+  .pill-nav {
+    padding: 10px 16px;
+  }
+
   .nav-toggle {
     display: flex;
   }
@@ -1414,15 +1420,17 @@ body {
   .nav-links {
     position: absolute;
     top: calc(100% + 8px);
-    left: 16px;
-    right: 16px;
+    left: 12px;
+    right: 12px;
     flex-direction: column;
-    background: rgba(10, 14, 24, 0.9);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 12px;
+    background: rgba(8, 12, 22, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     padding: 18px;
     border-radius: 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     display: none;
   }
 
@@ -1430,14 +1438,91 @@ body {
     display: flex;
   }
 
+  .nav-link {
+    display: block;
+    padding: 6px 12px;
+    font-size: 1rem;
+  }
+
   .btn-hire {
     display: none;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding-top: 88px;
+    padding-bottom: 44px;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .education-grid {
+    gap: 28px;
   }
 
   .cert-grid,
   .skills-grid,
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .review-card {
+    width: 265px;
+    padding: 16px;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .glass-panel-lg,
+  .glass-panel-md,
+  .contact-card,
+  .modal-box {
+    padding: 20px 16px;
+  }
+
+  .header-panel {
+    padding: 16px 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 7.5vw, 2.3rem);
+  }
+
+  .hero-title-sub {
+    font-size: 1.05rem;
+  }
+
+  .portrait-ring {
+    width: 220px;
+    height: 220px;
+  }
+
+  .logo-showcase {
+    max-width: 200px;
+    padding: 14px;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .social-links-row {
+    justify-content: center;
   }
 }
 
