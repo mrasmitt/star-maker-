@@ -1,0 +1,5 @@
+# Ignore large raw source video & zip archives (exceeds GitHub 100MB limit)
+1796610990404268.mp4
+*.zip
+.DS_Store
+Thumbs.db

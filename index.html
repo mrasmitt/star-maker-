@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Maker Coaching Centre — Jehanabad | Sandip Sir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed 180-Frame Scroll-Based Animation Background -->
+  <div class="bg-animation" aria-hidden="true">
+    <canvas id="frame-canvas"></canvas>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <!-- Top Frosted Full-Width Navbar -->
+  <header class="nav-wrapper">
+    <nav class="pill-nav container" aria-label="Primary Navigation">
+      <a href="#home" class="nav-brand">
+        <img src="Star%20Maker%20Coaching%20Center%20Logo.png" alt="Star Maker Logo" class="nav-logo" />
+        <span>STAR <span class="brand-accent">MAKER</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About Us</a></li>
+        <li><a href="#director" class="nav-link">Director</a></li>
+        <li><a href="#courses" class="nav-link">Courses</a></li>
+        <li><a href="#why-choose" class="nav-link">Why Us</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#admission" class="nav-link">Admission</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <a href="#admission" class="btn-hire">Enroll Now</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <!-- 1. Home Page -->
+    <section id="home" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-text glass-card glass-panel-lg reveal">
+          <div class="hero-live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            Admissions Open
+          </div>
+          <h1 class="hero-title">
+            Every Dream Deserves a <span class="accent-gradient">Chance to Shine!</span>
+          </h1>
+          <p class="hero-title-sub">हर सपने को मिलेगी नई उड़ान!</p>
+          <p class="hero-desc">
+            At Star Maker Coaching Centre, we believe every student has the potential to achieve greatness. Our mission is to provide quality education, proper guidance and a supportive learning environment that helps students turn their dreams into reality.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#admission" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Book Free Demo Class
+            </a>
+
+            <a href="tel:+917091108749" class="btn-secondary">
+              +91 70911 08749
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-portrait-card">
+            <div class="portrait-ring">
+              <video
+                src="hero-logo.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                class="director-photo"
+                aria-label="Star Maker Coaching Centre Animated Logo"
+              ></video>
+            </div>
+            <div class="director-badge">
+              <span class="badge-name">Star Maker Coaching Centre</span>
+              <p class="hero-subtitle badge-typing">
+                Excellence in <span id="typing-role" class="typing-role">Physics &amp; Science</span><span class="cursor">|</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Programs Marquee Ribbon -->
+    <div class="tech-ribbon" aria-label="Academic Programs">
+      <div class="tech-track">
+        <div class="tech-item"><span class="tech-icon">📚</span> CBSE &amp; BSEB Board Preparation</div>
+        <div class="tech-item"><span class="tech-icon">👨‍🏫</span> Experienced Faculty</div>
+        <div class="tech-item"><span class="tech-icon">🏆</span> Excellence in Education</div>
+        <div class="tech-item"><span class="tech-icon">👨‍🏫</span> Experienced &amp; Dedicated Teachers</div>
+        <div class="tech-item"><span class="tech-icon">🎯</span> Personal Attention to Every Student</div>
+        <div class="tech-item"><span class="tech-icon">📝</span> Regular Tests &amp; Assessments</div>
+        <div class="tech-item"><span class="tech-icon">🧠</span> Doubt-Clearing Sessions</div>
+        <div class="tech-item"><span class="tech-icon">📖</span> Comprehensive Study Materials</div>
+        <div class="tech-item"><span class="tech-icon">🏆</span> Academic Excellence &amp; Growth</div>
+        <div class="tech-item"><span class="tech-icon">🚀</span> Career Guidance &amp; Mentorship</div>
+        <div class="tech-item"><span class="tech-icon">🌟</span> Confidence &amp; Skill Development</div>
+        <div class="tech-item"><span class="tech-icon">🏫</span> Disciplined Learning Environment</div>
+        <div class="tech-item"><span class="tech-icon">📊</span> Regular Performance Tracking</div>
+        <div class="tech-item"><span class="tech-icon">💡</span> Concept-Based Smart Learning</div>
+
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">📚</span> CBSE &amp; BSEB Board Preparation</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">👨‍🏫</span> Experienced Faculty</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">🏆</span> Excellence in Education</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">👨‍🏫</span> Experienced &amp; Dedicated Teachers</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">🎯</span> Personal Attention to Every Student</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">📝</span> Regular Tests &amp; Assessments</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">🧠</span> Doubt-Clearing Sessions</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">📖</span> Comprehensive Study Materials</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">🏆</span> Academic Excellence &amp; Growth</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">🚀</span> Career Guidance &amp; Mentorship</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">🌟</span> Confidence &amp; Skill Development</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">🏫</span> Disciplined Learning Environment</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">📊</span> Regular Performance Tracking</div>
+        <div class="tech-item" aria-hidden="true"><span class="tech-icon">💡</span> Concept-Based Smart Learning</div>
+      </div>
+    </div>
+
+    <!-- 2. About Us -->
+    <section id="about" class="section about-section">
+      <div class="container about-grid">
+        <div class="about-left glass-card glass-panel-md reveal">
+          <p class="eyebrow">About Star Maker Coaching Centre</p>
+          <h2 class="section-title left">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Shaping Young Minds, Building Bright Futures.
+          </h2>
+          <p class="about-bio about-lead">
+            <strong>Empowering Students Since 2019 – Inspiring Excellence, Creating Futures.</strong>
+          </p>
+          <p class="about-bio">
+            Star Maker Coaching Centre has been dedicated to the field of education since 2019, with a vision to transform the way students learn and achieve success.
+          </p>
+          <p class="about-bio">
+            Over the years, we have guided thousands of students towards a brighter academic future through quality education, dedicated mentorship and continuous support.
+          </p>
+          <p class="about-bio">
+            We believe that education is not just about textbooks and examinations; it is about developing knowledge, practical understanding, confidence and essential life skills.
+          </p>
+          <p class="about-bio">
+            We are proud to support deserving and talented students through scholarship opportunities, making quality education more accessible and affordable.
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value">4.8★</span>
+              <span class="stat-label">Student Rating</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">5th–12th</span>
+              <span class="stat-label">CBSE &amp; BSEB Batches</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">3D</span>
+              <span class="stat-label">Visual Concept Tools</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Doubt-Clearing Focus</span>
+            </div>
+          </div>
+
+          <div class="stats-grid about-highlights-grid">
+            <div class="stat-item">
+              <span class="stat-value highlight-title">🎯 JEE Main</span>
+              <span class="stat-label">&amp; Advanced</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value highlight-title">🩺 NEET</span>
+              <span class="stat-label">Preparation</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value highlight-title">🔬 Demo &amp;</span>
+              <span class="stat-label">Practical Learning</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value highlight-title">🧠 3D Visual</span>
+              <span class="stat-label">Learning</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value highlight-title">🎓 Scholarship</span>
+              <span class="stat-label">Opportunities</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value highlight-title">🏆 7+ Years</span>
+              <span class="stat-label">Educational Excellence</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-center reveal">
+          <div class="logo-showcase">
+            <img
+              src="Star%20Maker%20Coaching%20Center%20Logo.png"
+              alt="Star Maker Coaching Center Official Logo"
+              class="center-logo"
+            />
+          </div>
+        </div>
+
+        <div class="about-right reveal">
+          <article class="glass-card info-card">
+            <h3>Our Philosophy</h3>
+            <p>
+              At Star Maker Coaching Centre, we believe that every student has the ability to achieve greatness when given the right guidance, opportunities and encouragement.
+            </p>
+            <p>
+              Our philosophy goes beyond traditional classroom teaching. We focus on building strong concepts, encouraging practical learning, developing critical thinking and nurturing confidence.
+            </p>
+            <p>
+              We believe that education should not be limited to marks and examinations; it should prepare students for real-life challenges and future success.
+            </p>
+            <p>
+              Since 2019, our commitment has remained the same – to inspire young minds, support deserving students through scholarships and make quality education accessible to all.
+            </p>
+            <p class="philosophy-belief">
+              <strong>Our Belief: Every Student Has Potential. Every Dream Matters. Every Effort Counts.</strong>
+            </p>
+          </article>
+
+          <article class="glass-card info-card">
+            <h3>The Mission</h3>
+            <p>
+              Our mission at Star Maker Coaching Centre is to make quality education accessible, meaningful and affordable for every student.
+            </p>
+            <p>
+              Since 2019, we have been committed to guiding thousands of students through dedicated teaching, practical learning, personal mentorship and academic support.
+            </p>
+            <p class="mission-aim-title"><strong>We aim to:</strong></p>
+            <ul class="mission-list">
+              <li>📚 Deliver quality education for every learner.</li>
+              <li>🎓 Support deserving students through scholarship opportunities.</li>
+              <li>💡 Promote conceptual understanding and practical knowledge.</li>
+              <li>👨‍🏫 Provide dedicated guidance and individual attention.</li>
+              <li>🏆 Encourage academic excellence and continuous improvement.</li>
+              <li>🌍 Create equal learning opportunities for students from all backgrounds.</li>
+              <li>🚀 Prepare students to face future challenges with confidence.</li>
+            </ul>
+            <p class="philosophy-belief">
+              <strong>Our Promise: To Educate, Empower and Inspire Every Student to Build a Better Tomorrow.</strong>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Director's Message -->
+    <section id="director" class="section education-section">
+      <div class="container education-grid">
+        <div class="education-visual reveal">
+          <div class="faculty-photo-frame">
+            <img
+              src="start%20maker%20pic.jpg"
+              alt="Mr. Sandip Kashyap — Director, Star Maker Coaching Centre"
+              class="faculty-photo"
+            />
+          </div>
+        </div>
+
+        <div class="education-list reveal">
+          <div class="glass-card glass-panel-lg">
+            <p class="eyebrow">DIRECTOR'S MESSAGE</p>
+            <h2 class="section-title left">
+              <span class="star-icon" aria-hidden="true">★</span>
+              A Visionary Leader Behind an Educational Revolution
+            </h2>
+            <p class="visionary-name">
+              <strong>Mr. Sandip Kashyap</strong>
+              <span>Director – Star Maker Coaching Centre</span>
+            </p>
+            <blockquote class="visionary-quote-hi">
+              "हमारा उद्देश्य केवल विद्यार्थियों को पढ़ाना नहीं, बल्कि उनकी सोच, आत्मविश्वास और भविष्य को नई दिशा देना है।"
+            </blockquote>
+            <p class="hero-desc">
+              Mr. Sandip Kashyap is driven by a powerful vision to bring a new wave of educational transformation to Jehanabad. He believes that every student deserves access to quality education, the right guidance, and an opportunity to achieve excellence.
+            </p>
+            <p class="hero-desc">
+              Through Star Maker Coaching Centre, his mission is to transform traditional learning into an inspiring journey of knowledge, discipline, confidence, and success. His vision is to make Jehanabad a place where talent gets the right platform and dreams turn into achievements.
+            </p>
+            <p class="visionary-belief">
+              <strong>His belief is simple: Great education doesn't just create successful students; it builds a stronger future for society.</strong>
+            </p>
+            <p class="visionary-tagline">
+              “Transforming Education, Inspiring Generations, Shaping the Future of Jehanabad.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Courses & Classes -->
+    <section id="courses" class="section certificates-section">
+      <div class="container">
+        <div class="section-header glass-card header-panel reveal">
+          <h2 class="section-title">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Courses &amp; Classes
+            <span class="star-icon" aria-hidden="true">★</span>
+          </h2>
+          <p class="section-subtitle">Structured programs tailored for school boards &amp; competitive exams</p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="glass-card cert-card reveal">
+            <div class="cert-top">
+              <h3>Foundation Batch</h3>
+              <span class="cert-year">Class 6th – 10th</span>
+            </div>
+            <p class="cert-issuer">CBSE &amp; BSEB Curriculum</p>
+            <div class="tag-row">
+              <span class="tag">Mathematics</span>
+              <span class="tag">English</span>
+              <span class="tag">Science</span>
+              <span class="tag">Weekly Tests</span>
+            </div>
+            <button
+              class="cert-link"
+              data-course-title="Foundation &amp; Secondary Classes (Class 6th – 10th)"
+              data-course-meta="CBSE &amp; BSEB Board | Complete Academic Coaching"
+              data-course-template="tpl-foundation"
+            >
+              ⊕ View Batch Details
+            </button>
+          </article>
+
+          <article class="glass-card cert-card reveal">
+            <div class="cert-top">
+              <h3>Senior Secondary &amp; Physics</h3>
+              <span class="cert-year">Class 11th – 12th</span>
+            </div>
+            <p class="cert-issuer">Board Exam &amp; Concept Mastery</p>
+            <div class="tag-row">
+              <span class="tag">Physics</span>
+              <span class="tag">Maths</span>
+              <span class="tag">Chemistry</span>
+              <span class="tag">Biology</span>
+              <span class="tag">Numericals</span>
+              <span class="tag">3D Labs</span>
+            </div>
+            <button
+              class="cert-link"
+              data-course-title="Senior Secondary (Class 11th – 12th)"
+              data-course-meta="PCM &amp; PCB Streams | CBSE &amp; BSEB Boards"
+              data-course-template="tpl-senior"
+            >
+              ⊕ View Batch Details
+            </button>
+          </article>
+
+          <article class="glass-card cert-card reveal">
+            <div class="cert-top">
+              <h3>NEET &amp; JEE Track</h3>
+              <span class="cert-year">Competitive</span>
+            </div>
+            <p class="cert-issuer">Medical &amp; Engineering Foundation</p>
+            <div class="tag-row">
+              <span class="tag">NEET Physics</span>
+              <span class="tag">JEE Mains</span>
+              <span class="tag">PYQ Practice</span>
+            </div>
+            <button
+              class="cert-link"
+              data-course-title="NEET &amp; JEE Foundation Track"
+              data-course-meta="Competitive Exam Preparation"
+              data-course-template="tpl-competitive"
+            >
+              ⊕ View Batch Details
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why Choose Star Maker? -->
+    <section id="why-choose" class="section skills-section">
+      <div class="container">
+        <div class="section-header glass-card header-panel reveal">
+          <h2 class="section-title">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Why Choose Star Maker?
+            <span class="star-icon" aria-hidden="true">★</span>
+          </h2>
+          <p class="section-subtitle">How we turn classroom learning into top results</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card reveal">
+            <h3>3D Visual &amp; Practical Learning</h3>
+            <p class="card-copy">
+              Complex laws of Physics and Science demonstrated through 3D
+              visualizations and hands-on experiments.
+            </p>
+            <div class="tag-row">
+              <span class="tag">3D Animations</span>
+              <span class="tag">Live Demos</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>Regular Class Tests</h3>
+            <p class="card-copy">
+              Periodic chapter-wise and full-syllabus assessments to track
+              improvement and build exam temperament.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Weekly Tests</span>
+              <span class="tag">Performance Tracking</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>Extra Doubt-Clearing</h3>
+            <p class="card-copy">
+              Dedicated extra doubt-clearing sessions ensuring no student is left
+              behind before moving to the next chapter.
+            </p>
+            <div class="tag-row">
+              <span class="tag">1-on-1 Help</span>
+              <span class="tag">Weak-Student Support</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>🏆 Experienced Since 2019</h3>
+            <p class="card-copy">
+              Dedicated to quality education since 2019, guiding thousands of
+              students towards academic success.
+            </p>
+            <div class="tag-row">
+              <span class="tag">7+ Years Experience</span>
+              <span class="tag">Thousands Guided</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>🎯 JEE &amp; NEET Preparation</h3>
+            <p class="card-copy">
+              Focused foundation programs for engineering and medical aspirants
+              with concept-based learning and exam practice.
+            </p>
+            <div class="tag-row">
+              <span class="tag">JEE Main &amp; Advanced</span>
+              <span class="tag">NEET Preparation</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>🎓 Scholarship Opportunities</h3>
+            <p class="card-copy">
+              Supporting talented and deserving students through scholarship
+              opportunities to make quality education accessible.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Student Scholarships</span>
+              <span class="tag">Equal Opportunities</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>👨‍🎓 Meet Our Achievers</h3>
+            <p class="card-copy">
+              Interact with successful former students who have achieved their
+              dreams and inspire the next generation.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Meet IITians</span>
+              <span class="tag">Meet Doctors</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>📚 Complete Study Support</h3>
+            <p class="card-copy">
+              Get comprehensive study materials, structured modules, classroom
+              notes and regular practice resources.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Free Study Material</span>
+              <span class="tag">Complete Modules</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>👕 Student Facilities</h3>
+            <p class="card-copy">
+              A disciplined and supportive learning environment with essential
+              student facilities.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Disciplined Campus</span>
+              <span class="tag">Free Institute Uniform</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Our Achievements -->
+    <section id="achievements" class="section results-section">
+      <div class="container">
+        <div class="section-header glass-card header-panel reveal">
+          <h2 class="section-title">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Our Achievements
+            <span class="star-icon" aria-hidden="true">★</span>
+          </h2>
+          <p class="section-subtitle">Celebrating Success, Inspiring Generations!</p>
+        </div>
+
+        <div class="glass-card glass-panel-lg achievements-intro reveal">
+          <p class="hero-desc">
+            Since 2019, Star Maker Coaching Centre has been dedicated to shaping young minds and creating educational opportunities. Over the years, thousands of students have received guidance, support and motivation to move closer to their dreams.
+          </p>
+          <p class="hero-desc">
+            Every student's progress is our achievement, every success story is our pride, and every milestone inspires us to do better.
+          </p>
+        </div>
+
+        <div class="section-header glass-card header-panel reveal" style="margin-top: 32px;">
+          <h3 class="section-title" style="font-size: 1.45rem;">Our Journey of Excellence</h3>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card reveal">
+            <h3>🏆 Since 2019</h3>
+            <p class="card-copy">A Journey of Educational Excellence</p>
+          </article>
+          <article class="glass-card skill-card reveal">
+            <h3>👨‍🎓 Thousands of Students</h3>
+            <p class="card-copy">Guided Towards a Brighter Future</p>
+          </article>
+          <article class="glass-card skill-card reveal">
+            <h3>🎓 Scholarship Support</h3>
+            <p class="card-copy">Opportunities for Deserving Students</p>
+          </article>
+          <article class="glass-card skill-card reveal">
+            <h3>🌟 Successful Alumni</h3>
+            <p class="card-copy">Students Achieving Their Career Goals</p>
+          </article>
+          <article class="glass-card skill-card reveal">
+            <h3>👨‍🎓 IITian Alumni</h3>
+            <p class="card-copy">Inspiring Future Engineers</p>
+          </article>
+          <article class="glass-card skill-card reveal">
+            <h3>👨‍⚕️ Doctor Alumni</h3>
+            <p class="card-copy">Inspiring Future Medical Professionals</p>
+          </article>
+        </div>
+
+        <div class="glass-card glass-panel-lg achievements-outro reveal">
+          <h3 class="visionary-heading">Celebrating Our Achievers</h3>
+          <p class="hero-desc">
+            We take pride in our former students who continue to inspire the next generation through their achievements, experiences and guidance.
+          </p>
+          <p class="visionary-belief"><strong>Our Pride, Their Success!</strong></p>
+          <p class="visionary-tagline">
+            Star Maker Coaching Centre – Building Futures, Creating Success Stories Since 2019.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Student & Parent Reviews (80 Reviews) -->
+    <section id="reviews" class="section reviews-section">
+      <div class="container">
+        <div class="section-header glass-card header-panel reveal">
+          <h2 class="section-title">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Student &amp; Parent Reviews
+            <span class="star-icon" aria-hidden="true">★</span>
+          </h2>
+          <p class="section-subtitle">4.8★ rated in Jehanabad — 20 verified voices from students &amp; parents</p>
+        </div>
+      </div>
+
+      <div class="reviews-marquee-wrap">
+        <div class="reviews-track" id="reviews-track-1"></div>
+        <div class="reviews-track reviews-track-reverse" id="reviews-track-2"></div>
+      </div>
+
+      <div class="container" style="text-align: center; margin-top: 28px;">
+        <button id="toggle-all-reviews" class="btn-secondary" type="button">
+          View All 20 Reviews
+        </button>
+        <div id="all-reviews-grid" class="cert-grid all-reviews-grid" hidden></div>
+      </div>
+    </section>
+
+    <!-- 9. Admission Section -->
+    <section id="admission" class="section contact-section">
+      <div class="container contact-wrap reveal">
+        <div class="glass-card contact-card">
+          <h2 class="section-title">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Admission &amp; Demo Class Registration
+            <span class="star-icon" aria-hidden="true">★</span>
+          </h2>
+          <p class="section-subtitle">
+            Register below to book a free demo class or inquire about upcoming batch timings
+          </p>
+
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
+              <input type="text" name="name" placeholder="Student / Parent Name" required />
+              <input type="tel" name="phone" placeholder="Phone Number" required />
+            </div>
+            <div class="form-row">
+              <select name="classTrack" required>
+                <option value="" disabled selected>Select Class / Track</option>
+                <option value="Class 6th (Maths, English &amp; Science)">Class 6th — Maths, English &amp; Science</option>
+                <option value="Class 7th (Maths, English &amp; Science)">Class 7th — Maths, English &amp; Science</option>
+                <option value="Class 8th (Maths, English &amp; Science)">Class 8th — Maths, English &amp; Science</option>
+                <option value="Class 9th (Maths, English &amp; Science)">Class 9th — Maths, English &amp; Science</option>
+                <option value="Class 10th (Maths, English &amp; Science)">Class 10th — Maths, English &amp; Science</option>
+                <option value="Class 11th PCM">Class 11th — PCM (Physics, Chemistry &amp; Maths)</option>
+                <option value="Class 11th PCB">Class 11th — PCB (Physics, Chemistry &amp; Biology)</option>
+                <option value="Class 12th PCM">Class 12th — PCM (Physics, Chemistry &amp; Maths)</option>
+                <option value="Class 12th PCB">Class 12th — PCB (Physics, Chemistry &amp; Biology)</option>
+                <option value="JEE Main">JEE Main</option>
+                <option value="JEE Main &amp; Advanced">JEE Main &amp; Advanced</option>
+                <option value="NEET Preparation">NEET Preparation</option>
+              </select>
+              <input type="text" name="school" placeholder="School / Board (Optional)" />
+            </div>
+            <input type="text" name="address" placeholder="Your Address (Mohalla / Village / City)" required />
+            <textarea name="message" rows="3" placeholder="Any questions about batch timings or demo class?"></textarea>
+            <button type="submit" class="btn-primary submit-btn">Request Demo Class</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Contact Us -->
+    <section id="contact" class="section contact-info-section">
+      <div class="container">
+        <div class="section-header glass-card header-panel reveal">
+          <h2 class="section-title">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Contact Us
+            <span class="star-icon" aria-hidden="true">★</span>
+          </h2>
+          <p class="section-subtitle">Visit our campus or reach out directly</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card reveal">
+            <h3>Campus Address</h3>
+            <p class="card-copy">
+              Near Krishna Mahila College, Shanti Nagar, Main Road, Jehanabad Court,
+              Jehanabad, Bihar – 804408
+            </p>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>Phone &amp; Admissions</h3>
+            <p class="card-copy">
+              Call or WhatsApp for batch timings &amp; demo class inquiries:
+            </p>
+            <a href="tel:+917091108749" class="phone-link">+91 70911 08749</a>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <h3>Follow Us on Social Media</h3>
+            <p class="card-copy">Connect with Star Maker Coaching Centre:</p>
+            <div class="social-links-row">
+              <a
+                href="https://www.instagram.com/star_makerofficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon-btn social-ig"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href="https://www.youtube.com/@Starmakeracademy1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon-btn social-yt"
+                aria-label="YouTube"
+                title="YouTube"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/917091108749"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon-btn social-wp"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/share/1Kodqrgdfg/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon-btn social-fb"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong>Star Maker Coaching Centre</strong> — Jehanabad, Bihar
+      </p>
+      <p class="footer-copy">
+        Director: Mr. Sandip Kashyap &nbsp;|&nbsp; <a href="tel:+917091108749" class="phone-link">+91 70911 08749</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Batch Details Modal -->
+  <div id="course-modal" class="modal-backdrop" hidden>
+    <div class="glass-card modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" aria-label="Close batch details">&times;</button>
+      <p id="modal-meta" class="eyebrow"></p>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <div id="modal-desc" class="modal-desc"></div>
+      <a href="#admission" id="modal-enroll" class="btn-primary modal-cta">Book Demo for This Batch</a>
+    </div>
+  </div>
+
+  <!-- Rich Batch Detail Templates -->
+  <template id="tpl-foundation">
+    <p>Build strong academic foundations with quality teaching, concept-based learning and individual attention. We focus on helping students understand every subject and develop confidence for future academic challenges.</p>
+    <h4>Classes Covered (6th – 10th)</h4>
+    <div class="modal-sections modal-sections-multi">
+      <div class="modal-section-box">
+        <h4>Class 6th</h4>
+        <p>Mathematics, Science, English, Hindi, Social Science &amp; Computer</p>
+      </div>
+      <div class="modal-section-box">
+        <h4>Class 7th</h4>
+        <p>Mathematics, Science, English, Hindi, Social Science &amp; Computer</p>
+      </div>
+      <div class="modal-section-box">
+        <h4>Class 8th</h4>
+        <p>Mathematics, Science, English, Hindi, Social Science &amp; Computer</p>
+      </div>
+      <div class="modal-section-box">
+        <h4>Class 9th</h4>
+        <p>Mathematics, Science, English, Hindi, Social Science &amp; Computer</p>
+      </div>
+      <div class="modal-section-box">
+        <h4>Class 10th</h4>
+        <p>Mathematics, Science, English, Hindi, Social Science &amp; Computer</p>
+      </div>
+    </div>
+    <h4>Subjects We Cover</h4>
+    <ul>
+      <li>🔢 <strong>Mathematics</strong> – Concepts, Formulas &amp; Problem Solving</li>
+      <li>🔬 <strong>Science</strong> – Physics, Chemistry &amp; Biology Fundamentals</li>
+      <li>📖 <strong>English</strong> – Grammar, Reading &amp; Communication</li>
+      <li>🇮🇳 <strong>Hindi</strong> – Grammar, Literature &amp; Writing</li>
+      <li>🌍 <strong>Social Science</strong> – History, Geography, Civics &amp; Economics</li>
+      <li>💻 <strong>Computer Studies</strong> – Basic Computer Knowledge &amp; Digital Skills</li>
+    </ul>
+    <h4>What Students Get</h4>
+    <ul>
+      <li>👨‍🏫 Experienced &amp; Dedicated Teachers</li>
+      <li>📚 Complete Study Materials &amp; Modules</li>
+      <li>👕 Institute Uniform</li>
+      <li>🧠 Concept-Based Smart Learning</li>
+      <li>🔬 Practical &amp; Demonstration-Based Learning</li>
+      <li>📝 Regular Tests &amp; Assessments</li>
+      <li>✍️ Homework &amp; Practice Sessions</li>
+      <li>💡 Doubt-Clearing Classes</li>
+      <li>🎯 Special Focus on Academic Improvement</li>
+      <li>🎓 Scholarship Opportunities for Deserving Students</li>
+    </ul>
+    <p class="modal-highlight"><strong>Our Goal:</strong> Strong Foundations Today, Bright Futures Tomorrow!</p>
+  </template>
+
+  <template id="tpl-senior">
+    <p>Prepare for academic excellence with comprehensive classroom learning, practical demonstrations and dedicated subject guidance.</p>
+    <h4>Available Streams (Class 11th &amp; 12th)</h4>
+    <div class="modal-sections">
+      <div class="modal-section-box">
+        <h4>Class 11th</h4>
+        <p>🔬 <strong>PCM:</strong> Physics, Chemistry &amp; Mathematics</p>
+        <p>🧬 <strong>PCB:</strong> Physics, Chemistry &amp; Biology</p>
+      </div>
+      <div class="modal-section-box">
+        <h4>Class 12th</h4>
+        <p>🔬 <strong>PCM:</strong> Physics, Chemistry &amp; Mathematics</p>
+        <p>🧬 <strong>PCB:</strong> Physics, Chemistry &amp; Biology</p>
+      </div>
+    </div>
+    <h4>What Students Get</h4>
+    <ul>
+      <li>👕 <strong>Free Institute Uniform</strong></li>
+      <li>📚 <strong>Complete Study Material</strong></li>
+      <li>📖 <strong>Chapter-Wise Notes &amp; Modules</strong></li>
+      <li>🔬 <strong>Practical &amp; Demonstration Classes</strong></li>
+      <li>🧠 <strong>3D Visual Concept Learning</strong></li>
+      <li>📝 <strong>Regular Tests &amp; Assessments</strong></li>
+      <li>✍️ <strong>Previous Year Question Practice</strong></li>
+      <li>💡 <strong>Dedicated Doubt-Clearing Sessions</strong></li>
+      <li>🎯 <strong>JEE Main &amp; Advanced Preparation</strong></li>
+      <li>🩺 <strong>NEET Preparation</strong></li>
+      <li>👨‍🎓 <strong>Meet Our IITian Alumni</strong></li>
+      <li>👨‍⚕️ <strong>Meet Our Doctor Alumni</strong></li>
+      <li>🎓 <strong>Scholarship Opportunities for Deserving Students</strong></li>
+    </ul>
+    <h4>Our Commitment</h4>
+    <p>We provide students with the essential academic resources, learning support and guidance needed to achieve their educational goals.</p>
+    <p class="modal-highlight"><strong>Learn Better. Prepare Smarter. Achieve Greater!</strong></p>
+  </template>
+
+  <template id="tpl-competitive">
+    <p>Building strong concepts and competitive skills through focused learning, regular practice and expert guidance.</p>
+    <h4>Available Competitive Tracks</h4>
+    <div class="modal-sections modal-sections-3">
+      <div class="modal-section-box">
+        <h4>🎯 JEE Main</h4>
+        <p>Physics, Chemistry &amp; Mathematics — concept mastery, speed &amp; PYQs.</p>
+      </div>
+      <div class="modal-section-box">
+        <h4>🩺 NEET</h4>
+        <p>Physics, Chemistry &amp; Biology — NCERT depth &amp; medical exam drills.</p>
+      </div>
+      <div class="modal-section-box">
+        <h4>🚀 JEE Advanced</h4>
+        <p>Special dedicated classes after JEE Main Session 2 for advanced problems.</p>
+      </div>
+    </div>
+    <h4>What We Offer</h4>
+    <ul>
+      <li>🎯 JEE Main &amp; Advanced Foundation</li>
+      <li>🩺 NEET Foundation Preparation</li>
+      <li>🧠 Concept-Based Problem Solving</li>
+      <li>⚡ Speed &amp; Accuracy Development</li>
+      <li>📝 Previous Year Question (PYQ) Practice</li>
+      <li>🔬 Physics, Chemistry, Mathematics &amp; Biology Concepts</li>
+      <li>💡 One-on-One Doubt Clearing</li>
+      <li>📊 Regular Practice Tests &amp; Performance Analysis</li>
+      <li>🚀 <strong>Special JEE Advanced Classes After JEE Main Session 2</strong></li>
+      <li>👨‍🎓 Meet Our IITian Alumni</li>
+      <li>👨‍⚕️ Meet Our Doctor Alumni</li>
+    </ul>
+    <h4>Our Special Commitment</h4>
+    <p>Students qualifying for the JEE Advanced preparation stage will receive additional dedicated classes after JEE Main Session 2, focusing on advanced-level concepts, challenging problems and exam-oriented practice.</p>
+    <p class="modal-highlight"><strong>Start Early. Prepare Smart. Aim for IITs &amp; Medical Excellence!</strong></p>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
