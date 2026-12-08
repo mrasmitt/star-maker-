@@ -1035,6 +1035,36 @@ body {
   border: 0;
 }
 
+.ig-media-box {
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #000000;
+}
+
+.ig-media-box img,
+.ig-media-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ig-media-contain img {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.ig-caption {
+  max-width: 520px;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+
 .social-embed-card {
   padding: 28px 24px;
   border-radius: 14px;
