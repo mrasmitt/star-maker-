@@ -1214,6 +1214,10 @@ body {
   color: #f8fafc;
 }
 
+.contact-form input[type="date"] {
+  color-scheme: dark;
+}
+
 .contact-form input:focus,
 .contact-form select:focus,
 .contact-form textarea:focus {

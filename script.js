@@ -336,15 +336,26 @@
     });
   });
 
-  // Admission inquiry form
+  // Enquiry & Registration forms
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
       formStatus.textContent =
-        "Thank you! Your demo class request has been noted. Call +91 70911 08749 for immediate batch timings.";
+        "Thank you! Your enquiry has been noted. Call +91 70911 08749 for immediate batch timings.";
       contactForm.reset();
+    });
+  }
+
+  const registrationForm = document.getElementById("registration-form");
+  const regStatus = document.getElementById("reg-status");
+  if (registrationForm && regStatus) {
+    registrationForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const studentName = registrationForm.studentName?.value?.trim() || "Student";
+      regStatus.textContent = `Registration submitted for ${studentName}! Please contact +91 70911 08749 to complete admission formalities.`;
+      registrationForm.reset();
     });
   }
 

@@ -46,7 +46,8 @@
         <li><a href="#why-choose" class="nav-link">Why Us</a></li>
         <li><a href="#achievements" class="nav-link">Achievements</a></li>
         <li><a href="#reviews" class="nav-link">Reviews</a></li>
-        <li><a href="#admission" class="nav-link">Admission</a></li>
+        <li><a href="#admission" class="nav-link">Enquiry</a></li>
+        <li><a href="#registration" class="nav-link">Registration</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
 
@@ -614,13 +615,13 @@
       </div>
     </section>
 
-    <!-- 9. Admission Section -->
+    <!-- 9. Enquiry Section -->
     <section id="admission" class="section contact-section">
       <div class="container contact-wrap reveal">
         <div class="glass-card contact-card">
           <h2 class="section-title">
             <span class="star-icon" aria-hidden="true">★</span>
-            Admission &amp; Demo Class Registration
+            Enquiry
             <span class="star-icon" aria-hidden="true">★</span>
           </h2>
           <p class="section-subtitle">
@@ -652,8 +653,75 @@
             </div>
             <input type="text" name="address" placeholder="Your Address (Mohalla / Village / City)" required />
             <textarea name="message" rows="3" placeholder="Any questions about batch timings or demo class?"></textarea>
-            <button type="submit" class="btn-primary submit-btn">Request Demo Class</button>
+            <button type="submit" class="btn-primary submit-btn">Submit Enquiry</button>
             <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Student Registration Section -->
+    <section id="registration" class="section registration-section">
+      <div class="container contact-wrap reveal">
+        <div class="glass-card contact-card">
+          <h2 class="section-title">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Student Registration
+            <span class="star-icon" aria-hidden="true">★</span>
+          </h2>
+          <p class="section-subtitle">
+            Complete student &amp; parent details for admission registration at Star Maker Coaching Centre
+          </p>
+
+          <form id="registration-form" class="contact-form">
+            <div class="form-row">
+              <input type="text" name="studentName" placeholder="Student Full Name *" required />
+              <input type="date" name="dob" aria-label="Date of Birth" required />
+            </div>
+            <div class="form-row">
+              <select name="gender" required>
+                <option value="" disabled selected>Select Gender *</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="tel" name="studentPhone" placeholder="Student WhatsApp / Phone (Optional)" />
+            </div>
+            <div class="form-row">
+              <input type="text" name="fatherName" placeholder="Father's Name *" required />
+              <input type="text" name="motherName" placeholder="Mother's Name *" required />
+            </div>
+            <div class="form-row">
+              <input type="tel" name="parentPhone" placeholder="Parent's Phone Number *" required />
+              <input type="email" name="email" placeholder="Email Address (Optional)" />
+            </div>
+            <div class="form-row">
+              <select name="regCourse" required>
+                <option value="" disabled selected>Select Class / Course *</option>
+                <option value="Class 6th">Class 6th — Maths, English &amp; Science</option>
+                <option value="Class 7th">Class 7th — Maths, English &amp; Science</option>
+                <option value="Class 8th">Class 8th — Maths, English &amp; Science</option>
+                <option value="Class 9th">Class 9th — Maths, English &amp; Science</option>
+                <option value="Class 10th">Class 10th — Maths, English &amp; Science</option>
+                <option value="Class 11th PCM">Class 11th — PCM (Physics, Chemistry &amp; Maths)</option>
+                <option value="Class 11th PCB">Class 11th — PCB (Physics, Chemistry &amp; Biology)</option>
+                <option value="Class 12th PCM">Class 12th — PCM (Physics, Chemistry &amp; Maths)</option>
+                <option value="Class 12th PCB">Class 12th — PCB (Physics, Chemistry &amp; Biology)</option>
+                <option value="JEE Main">JEE Main</option>
+                <option value="JEE Main &amp; Advanced">JEE Main &amp; Advanced</option>
+                <option value="NEET Preparation">NEET Preparation</option>
+              </select>
+              <select name="board" required>
+                <option value="" disabled selected>Select Board *</option>
+                <option value="CBSE">CBSE</option>
+                <option value="BSEB">BSEB (Bihar Board)</option>
+                <option value="ICSE / Other">ICSE / Other</option>
+              </select>
+            </div>
+            <input type="text" name="schoolName" placeholder="Current / Previous School or College Name *" required />
+            <input type="text" name="fullAddress" placeholder="Full Address (Mohalla / Village, Post, District, PIN) *" required />
+            <button type="submit" class="btn-primary submit-btn">Submit Registration</button>
+            <p id="reg-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
