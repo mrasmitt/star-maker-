@@ -418,6 +418,68 @@
     });
   }
 
+  // 5-Second Auto-Scrolling Carousels (Instagram & YouTube on social.html)
+  document.querySelectorAll(".carousel-shell").forEach((shell) => {
+    const track = shell.querySelector(".carousel-track");
+    const slides = Array.from(shell.querySelectorAll(".carousel-slide"));
+    const dotsWrap = shell.querySelector(".carousel-dots");
+    const prevBtn = shell.querySelector('[data-dir="prev"]');
+    const nextBtn = shell.querySelector('[data-dir="next"]');
+    if (!track || slides.length === 0) return;
+
+    let current = 0;
+    let timerId = null;
+
+    const dots = slides.map((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `carousel-dot${idx === 0 ? " active" : ""}`;
+      dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+      dot.addEventListener("click", () => {
+        goTo(idx);
+        restartTimer();
+      });
+      if (dotsWrap) dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+    }
+
+    function startTimer() {
+      if (prefersReducedMotion) return;
+      timerId = window.setInterval(() => goTo(current + 1), 5000);
+    }
+
+    function restartTimer() {
+      if (timerId) window.clearInterval(timerId);
+      startTimer();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        goTo(current - 1);
+        restartTimer();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        goTo(current + 1);
+        restartTimer();
+      });
+    }
+
+    shell.addEventListener("mouseenter", () => {
+      if (timerId) window.clearInterval(timerId);
+    });
+    shell.addEventListener("mouseleave", restartTimer);
+
+    startTimer();
+  });
+
   // Initialize
   targetProgress = getScrollProgress();
   currentProgress = targetProgress;
