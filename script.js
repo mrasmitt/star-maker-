@@ -1,3 +1,5 @@
+import { supabase, isSupabaseConfigured } from "./supabaseClient.js";
+
 (() => {
   "use strict";
 
@@ -285,7 +287,7 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Batch details modal
+  // Batch details modal (event delegation so dynamic Supabase courses work seamlessly)
   const courseModal = document.getElementById("course-modal");
   const modalClose = document.getElementById("modal-close");
   const modalEnroll = document.getElementById("modal-enroll");
@@ -293,22 +295,25 @@
   const modalMeta = document.getElementById("modal-meta");
   const modalDesc = document.getElementById("modal-desc");
 
-  document.querySelectorAll(".cert-link").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (!courseModal) return;
-      modalTitle.textContent = btn.getAttribute("data-course-title") || "";
-      modalMeta.textContent = btn.getAttribute("data-course-meta") || "";
-      const tplId = btn.getAttribute("data-course-template");
-      const tpl = tplId ? document.getElementById(tplId) : null;
+  function openCourseModal(btn) {
+    if (!courseModal) return;
+    modalTitle.textContent = btn.getAttribute("data-course-title") || "";
+    modalMeta.textContent = btn.getAttribute("data-course-meta") || "";
+    const tplId = btn.getAttribute("data-course-template");
+    const tpl = tplId ? document.getElementById(tplId) : null;
 
-      if (tpl) {
-        modalDesc.innerHTML = "";
-        modalDesc.appendChild(tpl.content.cloneNode(true));
-      } else {
-        modalDesc.textContent = btn.getAttribute("data-course-desc") || "";
-      }
-      courseModal.hidden = false;
-    });
+    if (tpl) {
+      modalDesc.innerHTML = "";
+      modalDesc.appendChild(tpl.content.cloneNode(true));
+    } else {
+      modalDesc.textContent = btn.getAttribute("data-course-desc") || "";
+    }
+    courseModal.hidden = false;
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".cert-link");
+    if (btn) openCourseModal(btn);
   });
 
   if (modalClose && courseModal) {
@@ -336,28 +341,339 @@
     });
   });
 
-  // Enquiry & Registration forms
+  /* =========================================================
+     3. Supabase Validation, Form Submissions & Dynamic Content
+     ========================================================= */
+  function isValidPhone(phone) {
+    const digits = phone.replace(/\D/g, "");
+    return digits.length >= 10 && digits.length <= 13;
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function setFormStatus(el, message, type) {
+    if (!el) return;
+    el.textContent = message;
+    el.classList.remove("is-success", "is-error");
+    if (type) el.classList.add(type === "success" ? "is-success" : "is-error");
+  }
+
+  function setSubmitState(form, loading, loadingLabel, defaultLabel) {
+    const btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    btn.disabled = loading;
+    btn.textContent = loading ? loadingLabel : defaultLabel;
+  }
+
+  function escapeHTML(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // 3A. Student Enquiry Form -> public.student_enquiries
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
   if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      formStatus.textContent =
-        "Thank you! Your enquiry has been noted. Call +91 70911 08749 for immediate batch timings.";
+      const name = contactForm.name?.value.trim() || "";
+      const phone = contactForm.phone?.value.trim() || "";
+      const classTrack = contactForm.classTrack?.value.trim() || "";
+      const school = contactForm.school?.value.trim() || "";
+      const address = contactForm.address?.value.trim() || "";
+      const message = contactForm.message?.value.trim() || "";
+
+      if (name.length < 2) {
+        return setFormStatus(formStatus, "Please enter a valid student or parent name.", "error");
+      }
+      if (!isValidPhone(phone)) {
+        return setFormStatus(formStatus, "Please enter a valid 10-digit phone number.", "error");
+      }
+      if (!classTrack) {
+        return setFormStatus(formStatus, "Please select a class or track.", "error");
+      }
+      if (address.length < 3) {
+        return setFormStatus(formStatus, "Please enter your address.", "error");
+      }
+      if (!isSupabaseConfigured) {
+        return setFormStatus(
+          formStatus,
+          "Backend not configured yet (.env missing). Please call +91 70911 08749 directly.",
+          "error"
+        );
+      }
+
+      setSubmitState(contactForm, true, "Submitting...", "Submit Enquiry");
+      setFormStatus(formStatus, "", null);
+
+      const { error } = await supabase.from("student_enquiries").insert([
+        {
+          name,
+          phone,
+          class_track: classTrack,
+          school: school || null,
+          address,
+          message: message || null
+        }
+      ]);
+
+      setSubmitState(contactForm, false, "Submitting...", "Submit Enquiry");
+
+      if (error) {
+        return setFormStatus(
+          formStatus,
+          "Could not submit enquiry right now. Please try again or call +91 70911 08749.",
+          "error"
+        );
+      }
+
+      setFormStatus(
+        formStatus,
+        "Thank you! Your enquiry has been saved. Our team will contact you shortly.",
+        "success"
+      );
       contactForm.reset();
     });
   }
 
+  // 3B. Student Registration Form -> public.admission_applications
   const registrationForm = document.getElementById("registration-form");
   const regStatus = document.getElementById("reg-status");
   if (registrationForm && regStatus) {
-    registrationForm.addEventListener("submit", (e) => {
+    registrationForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const studentName = registrationForm.studentName?.value?.trim() || "Student";
-      regStatus.textContent = `Registration submitted for ${studentName}! Please contact +91 70911 08749 to complete admission formalities.`;
+      const studentName = registrationForm.studentName?.value.trim() || "";
+      const dob = registrationForm.dob?.value.trim() || "";
+      const gender = registrationForm.gender?.value.trim() || "";
+      const studentPhone = registrationForm.studentPhone?.value.trim() || "";
+      const fatherName = registrationForm.fatherName?.value.trim() || "";
+      const motherName = registrationForm.motherName?.value.trim() || "";
+      const parentPhone = registrationForm.parentPhone?.value.trim() || "";
+      const email = registrationForm.email?.value.trim() || "";
+      const course = registrationForm.regCourse?.value.trim() || "";
+      const board = registrationForm.board?.value.trim() || "";
+      const schoolName = registrationForm.schoolName?.value.trim() || "";
+      const fullAddress = registrationForm.fullAddress?.value.trim() || "";
+
+      if (studentName.length < 2 || fatherName.length < 2 || motherName.length < 2) {
+        return setFormStatus(
+          regStatus,
+          "Please enter valid student, father, and mother names.",
+          "error"
+        );
+      }
+      if (!dob || !gender) {
+        return setFormStatus(regStatus, "Please provide Date of Birth and Gender.", "error");
+      }
+      if (!isValidPhone(parentPhone)) {
+        return setFormStatus(regStatus, "Please enter a valid 10-digit parent phone number.", "error");
+      }
+      if (studentPhone && !isValidPhone(studentPhone)) {
+        return setFormStatus(regStatus, "Student phone number must be 10 digits.", "error");
+      }
+      if (email && !isValidEmail(email)) {
+        return setFormStatus(regStatus, "Please enter a valid email address.", "error");
+      }
+      if (!course || !board || schoolName.length < 2 || fullAddress.length < 5) {
+        return setFormStatus(
+          regStatus,
+          "Please complete course, board, school name, and full address.",
+          "error"
+        );
+      }
+      if (!isSupabaseConfigured) {
+        return setFormStatus(
+          regStatus,
+          "Backend not configured yet (.env missing). Please call +91 70911 08749 directly.",
+          "error"
+        );
+      }
+
+      setSubmitState(registrationForm, true, "Submitting...", "Submit Registration");
+      setFormStatus(regStatus, "", null);
+
+      const { error } = await supabase.from("admission_applications").insert([
+        {
+          student_name: studentName,
+          dob,
+          gender,
+          student_phone: studentPhone || null,
+          father_name: fatherName,
+          mother_name: motherName,
+          parent_phone: parentPhone,
+          email: email || null,
+          course,
+          board,
+          school_name: schoolName,
+          full_address: fullAddress
+        }
+      ]);
+
+      setSubmitState(registrationForm, false, "Submitting...", "Submit Registration");
+
+      if (error) {
+        return setFormStatus(
+          regStatus,
+          "Registration failed to save. Please check your details or call +91 70911 08749.",
+          "error"
+        );
+      }
+
+      setFormStatus(
+        regStatus,
+        `Registration submitted for ${studentName}! Please contact +91 70911 08749 for next steps.`,
+        "success"
+      );
       registrationForm.reset();
     });
   }
+
+  // 3C. Direct Contact Message Form -> public.contact_messages
+  const directContactForm = document.getElementById("direct-contact-form");
+  const directContactStatus = document.getElementById("direct-contact-status");
+  if (directContactForm && directContactStatus) {
+    directContactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = directContactForm.contactName?.value.trim() || "";
+      const contactInfo = directContactForm.contactInfo?.value.trim() || "";
+      const subject = directContactForm.contactSubject?.value.trim() || "";
+      const message = directContactForm.contactMessage?.value.trim() || "";
+
+      if (name.length < 2) {
+        return setFormStatus(directContactStatus, "Please enter your full name.", "error");
+      }
+      if (contactInfo.length < 5 || (!isValidPhone(contactInfo) && !isValidEmail(contactInfo))) {
+        return setFormStatus(
+          directContactStatus,
+          "Please enter a valid phone number or email address.",
+          "error"
+        );
+      }
+      if (message.length < 5) {
+        return setFormStatus(directContactStatus, "Please write a brief message.", "error");
+      }
+      if (!isSupabaseConfigured) {
+        return setFormStatus(
+          directContactStatus,
+          "Backend not configured yet (.env missing). Please call +91 70911 08749 directly.",
+          "error"
+        );
+      }
+
+      setSubmitState(directContactForm, true, "Sending...", "Send Message");
+      setFormStatus(directContactStatus, "", null);
+
+      const { error } = await supabase.from("contact_messages").insert([
+        {
+          name,
+          contact_info: contactInfo,
+          subject: subject || null,
+          message
+        }
+      ]);
+
+      setSubmitState(directContactForm, false, "Sending...", "Send Message");
+
+      if (error) {
+        return setFormStatus(
+          directContactStatus,
+          "Unable to send message right now. Please call +91 70911 08749.",
+          "error"
+        );
+      }
+
+      setFormStatus(directContactStatus, "Message sent! We will get back to you soon.", "success");
+      directContactForm.reset();
+    });
+  }
+
+  // 3D. Load Active Courses & Notices from Supabase (graceful fallback if unconfigured)
+  async function loadDynamicCoursesAndNotices() {
+    if (!isSupabaseConfigured) return;
+
+    const coursesGrid = document.getElementById("courses-grid");
+    if (coursesGrid) {
+      const { data: coursesData, error: coursesError } = await supabase
+        .from("courses")
+        .select("title, badge, subtitle, tags, modal_meta, template_id")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
+
+      if (!coursesError && Array.isArray(coursesData) && coursesData.length > 0) {
+        coursesGrid.innerHTML = coursesData
+          .map((c) => {
+            const tagsHTML = (c.tags || [])
+              .map((t) => `<span class="tag">${escapeHTML(t)}</span>`)
+              .join("");
+            const tplAttr = c.template_id
+              ? `data-course-template="${escapeHTML(c.template_id)}"`
+              : `data-course-desc="${escapeHTML(c.subtitle)}"`;
+            return `
+              <article class="glass-card cert-card reveal is-visible">
+                <div class="cert-top">
+                  <h3>${escapeHTML(c.title)}</h3>
+                  <span class="cert-year">${escapeHTML(c.badge)}</span>
+                </div>
+                <p class="cert-issuer">${escapeHTML(c.subtitle)}</p>
+                <div class="tag-row">${tagsHTML}</div>
+                <button
+                  class="cert-link"
+                  data-course-title="${escapeHTML(c.title)} (${escapeHTML(c.badge)})"
+                  data-course-meta="${escapeHTML(c.modal_meta)}"
+                  ${tplAttr}
+                >
+                  ⊕ View Batch Details
+                </button>
+              </article>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    const noticesSection = document.getElementById("notices");
+    const noticesGrid = document.getElementById("notices-grid");
+    if (noticesSection && noticesGrid) {
+      const { data: noticesData, error: noticesError } = await supabase
+        .from("notices")
+        .select("title, body, category, published_at")
+        .eq("is_active", true)
+        .order("published_at", { ascending: false })
+        .limit(6);
+
+      if (!noticesError && Array.isArray(noticesData) && noticesData.length > 0) {
+        noticesGrid.innerHTML = noticesData
+          .map((n) => {
+            const dateStr = n.published_at
+              ? new Date(n.published_at).toLocaleDateString("en-IN", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric"
+                })
+              : "";
+            return `
+              <article class="glass-card notice-card reveal is-visible">
+                <div class="notice-meta">
+                  <span class="tag">${escapeHTML(n.category || "Notice")}</span>
+                  <span>${escapeHTML(dateStr)}</span>
+                </div>
+                <h3>${escapeHTML(n.title)}</h3>
+                <p class="card-copy">${escapeHTML(n.body)}</p>
+              </article>
+            `;
+          })
+          .join("");
+        noticesSection.hidden = false;
+      }
+    }
+  }
+
+  loadDynamicCoursesAndNotices();
 
   // 20 Authentic Student & Parent Reviews
   const reviewsData = [

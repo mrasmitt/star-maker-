@@ -54,11 +54,9 @@ body {
 .bg-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(5, 7, 14, 0.28) 0%,
-    rgba(5, 7, 14, 0.62) 100%
-  );
+  background: radial-gradient(circle at 50% 45%,
+      rgba(5, 7, 14, 0.28) 0%,
+      rgba(5, 7, 14, 0.62) 100%);
 }
 
 /* Top Frosted Full-Width Navbar */
@@ -234,10 +232,13 @@ body {
 }
 
 @keyframes pulseDot {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.55;
     transform: scale(1.25);
@@ -462,12 +463,10 @@ body {
   width: 100%;
   overflow: hidden;
   padding: 16px 0;
-  background: linear-gradient(
-    90deg,
-    rgba(125, 211, 252, 0.08) 0%,
-    rgba(253, 186, 116, 0.1) 50%,
-    rgba(125, 211, 252, 0.08) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(125, 211, 252, 0.08) 0%,
+      rgba(253, 186, 116, 0.1) 50%,
+      rgba(125, 211, 252, 0.08) 100%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -491,6 +490,7 @@ body {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -1229,6 +1229,7 @@ body {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -1397,9 +1398,38 @@ body {
 }
 
 .form-status {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--light-orange);
-  min-height: 20px;
+  min-height: 22px;
+  transition: color 0.2s ease;
+}
+
+.form-status.is-success {
+  color: #86efac;
+}
+
+.form-status.is-error {
+  color: #fca5a5;
+}
+
+.direct-contact-wrap {
+  margin: 32px auto 0;
+}
+
+.notice-card {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notice-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--light-blue);
 }
 
 /* Modal */
@@ -1519,6 +1549,7 @@ body {
 }
 
 @media (max-width: 640px) {
+
   .modal-sections,
   .modal-sections-3 {
     grid-template-columns: 1fr;
@@ -1543,6 +1574,7 @@ body {
 
 /* Responsive */
 @media (max-width: 960px) {
+
   .hero-grid,
   .about-grid,
   .education-grid {
@@ -1701,6 +1733,7 @@ body {
   html {
     scroll-behavior: auto;
   }
+
   .reveal {
     opacity: 1;
     transform: none;

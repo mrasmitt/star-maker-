@@ -3,3 +3,10 @@
 *.zip
 .DS_Store
 Thumbs.db
+
+# Node / Vite / Environment Secrets
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local

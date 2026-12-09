@@ -329,7 +329,7 @@
           <p class="section-subtitle">Structured programs tailored for school boards &amp; competitive exams</p>
         </div>
 
-        <div class="cert-grid">
+        <div class="cert-grid" id="courses-grid">
           <article class="glass-card cert-card reveal">
             <div class="cert-top">
               <h3>Foundation Batch</h3>
@@ -757,6 +757,21 @@
       </div>
     </section>
 
+    <!-- Latest Notices (Hydrated from Supabase) -->
+    <section id="notices" class="section notices-section" hidden>
+      <div class="container">
+        <div class="section-header glass-card header-panel reveal">
+          <h2 class="section-title">
+            <span class="star-icon" aria-hidden="true">★</span>
+            Latest Notices
+            <span class="star-icon" aria-hidden="true">★</span>
+          </h2>
+          <p class="section-subtitle">Official announcements &amp; batch updates</p>
+        </div>
+        <div class="cert-grid" id="notices-grid"></div>
+      </div>
+    </section>
+
     <!-- 10. Enquiry Section -->
     <section id="admission" class="section contact-section">
       <div class="container contact-wrap reveal">
@@ -955,6 +970,23 @@
             </div>
           </article>
         </div>
+
+        <div class="contact-wrap direct-contact-wrap reveal">
+          <div class="glass-card contact-card">
+            <h3 class="section-title" style="font-size: 1.55rem;">Send Us a Message</h3>
+            <p class="section-subtitle">Have a question? Send a direct message to Star Maker Coaching Centre</p>
+            <form id="direct-contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <input type="text" name="contactName" placeholder="Your Full Name *" required />
+                <input type="text" name="contactInfo" placeholder="Phone Number or Email *" required />
+              </div>
+              <input type="text" name="contactSubject" placeholder="Subject (Optional)" />
+              <textarea name="contactMessage" rows="3" placeholder="Write your message *" required></textarea>
+              <button type="submit" class="btn-primary submit-btn">Send Message</button>
+              <p id="direct-contact-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1105,6 +1137,6 @@
     <p class="modal-highlight"><strong>Start Early. Prepare Smart. Aim for IITs &amp; Medical Excellence!</strong></p>
   </template>
 
-  <script src="script.js"></script>
+  <script type="module" src="/script.js"></script>
 </body>
 </html>
