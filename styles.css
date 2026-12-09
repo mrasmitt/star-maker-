@@ -4,9 +4,9 @@
   --card-border: rgba(255, 255, 255, 0.11);
   --light-orange: #fdba74;
   --light-blue: #7dd3fc;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #cbd5e1;
+  --text-main: #ffffff;
+  --text-muted: #cbd5e1;
+  --text-dim: #f1f5f9;
   --font-main: "Outfit", system-ui, -apple-system, sans-serif;
 }
 
@@ -552,7 +552,7 @@ body {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--card-border);
   border-radius: 16px;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.2), 0 1px 6px rgba(0, 0, 0, 0.55);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
