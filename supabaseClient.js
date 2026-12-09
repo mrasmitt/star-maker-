@@ -1,7 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+const env = (typeof import.meta !== "undefined" && import.meta.env) ? import.meta.env : {};
+const supabaseUrl = env.VITE_SUPABASE_URL?.trim();
+const supabaseAnonKey = env.VITE_SUPABASE_ANON_KEY?.trim();
 
 const isPlaceholder =
   !supabaseUrl ||
