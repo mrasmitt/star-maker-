@@ -668,19 +668,38 @@ body {
 }
 
 .about-director-card {
+  position: relative;
   width: 100%;
   max-width: 260px;
+  aspect-ratio: 4 / 5;
   padding: 4px;
   border-radius: 22px;
   background: linear-gradient(145deg, rgba(125, 211, 252, 0.55), rgba(253, 186, 116, 0.55));
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
 }
 
 .about-director-photo {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
   border-radius: 18px;
+}
+
+.about-slide {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  pointer-events: none;
+}
+
+.about-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .logo-showcase {

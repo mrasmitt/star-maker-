@@ -796,6 +796,20 @@ import { supabase, isSupabaseConfigured } from "./supabaseClient.js";
     startTimer();
   });
 
+  // 3-Second Auto-Rotating Media Slider in About Us
+  const aboutSlider = document.getElementById("about-media-slider");
+  if (aboutSlider && !prefersReducedMotion) {
+    const aboutSlides = Array.from(aboutSlider.querySelectorAll(".about-slide"));
+    let aboutIdx = 0;
+    if (aboutSlides.length > 1) {
+      window.setInterval(() => {
+        aboutSlides[aboutIdx].classList.remove("is-active");
+        aboutIdx = (aboutIdx + 1) % aboutSlides.length;
+        aboutSlides[aboutIdx].classList.add("is-active");
+      }, 3000);
+    }
+  }
+
   // Initialize
   targetProgress = getScrollProgress();
   currentProgress = targetProgress;
