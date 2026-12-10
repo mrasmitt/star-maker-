@@ -978,7 +978,6 @@ import { supabase, isSupabaseConfigured } from "./supabaseClient.js";
           <svg class="figma-cursor-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5.5 3.2L19.2 10.6L12.7 12.6L9.7 18.8L5.5 3.2Z" fill="${user.color}" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
-          <span class="figma-cursor-label" style="background:${user.color}">${user.name}</span>
         `;
 
         const box = document.createElement("div");
