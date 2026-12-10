@@ -903,12 +903,7 @@ import { supabase, isSupabaseConfigured } from "./supabaseClient.js";
     const toggleText = toggleBtn.querySelector(".figma-toggle-text");
 
     let enabled = true;
-    try {
-      const saved = window.sessionStorage.getItem("figmaLiveDesign");
-      if (saved === "off") enabled = false;
-    } catch (_) {
-      // Ignore storage restrictions
-    }
+    let autoStopTimer = null;
 
     const bots = [];
     let botTimers = [];
@@ -1116,19 +1111,27 @@ import { supabase, isSupabaseConfigured } from "./supabaseClient.js";
         clearBots();
         hideHoverInspector();
       }
-      try {
-        window.sessionStorage.setItem("figmaLiveDesign", enabled ? "on" : "off");
-      } catch (_) {
-        // Ignore storage restrictions
-      }
     }
 
     toggleBtn.addEventListener("click", () => {
+      if (autoStopTimer) {
+        window.clearTimeout(autoStopTimer);
+        autoStopTimer = null;
+      }
       enabled = !enabled;
       applyToggleState();
     });
 
     applyToggleState();
+
+    // Show Live Design Mode only when the website opens (auto-turn off after 6 seconds)
+    autoStopTimer = window.setTimeout(() => {
+      autoStopTimer = null;
+      if (enabled) {
+        enabled = false;
+        applyToggleState();
+      }
+    }, 6000);
   }
 
   initFigmaLiveDesignMode();
